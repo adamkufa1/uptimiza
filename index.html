@@ -397,6 +397,7 @@ input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 18px rgba(0,201,255
 .qp.on{background:var(--grad);}
 .qstep{display:none;padding:26px;}
 .qstep.on{display:block;}
+.qstep-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);margin-bottom:8px;}
 .qstep-q{
   font-family:'Barlow Condensed',sans-serif;font-size:22px;font-weight:700;
   color:var(--white);margin-bottom:4px;letter-spacing:0.02em;
@@ -1266,103 +1267,148 @@ footer p{font-size:12px;color:var(--muted);}
   <div class="quiz-layout">
     <div class="quiz-copy rev">
       <div class="s-label">Empieza Ahora</div>
-      <h2>Encuentra el sistema<br><span class="g">correcto para ti.</span></h2>
-      <p>Dos preguntas. 30 minutos. Te mostramos los números de tu operación específicamente.</p>
+      <h2>¿Calificamos<br><span class="g">para trabajar juntos?</span></h2>
+      <p>3 preguntas rápidas. Si hay fit, agendamos 30 minutos y te mostramos exactamente qué es posible con tu operación.</p>
       <div class="quiz-bullets">
-        <div class="qb"><div class="qb-check">✓</div>Proceso de onboarding en ~15 días — mensajes personalizados según tu fuente de leads, conexión de tu calendario y números de WhatsApp.</div>
+        <div class="qb"><div class="qb-check">✓</div>Onboarding en ~15 días — mensajes personalizados, calendario y WhatsApp conectados.</div>
         <div class="qb"><div class="qb-check">✓</div>Probamos todo antes del lanzamiento. Tú lo apruebas.</div>
         <div class="qb"><div class="qb-check">✓</div>Lanzamos y seguimos en comunicación contigo.</div>
       </div>
     </div>
 
     <div class="quiz-box rev d1">
+      <!-- Progress bar: 5 steps -->
       <div class="qprog">
         <div class="qp on" id="p1"></div>
         <div class="qp" id="p2"></div>
         <div class="qp" id="p3"></div>
+        <div class="qp" id="p4"></div>
+        <div class="qp" id="p5"></div>
+        <div class="qp" id="p6"></div>
       </div>
 
+      <!-- Step 1: Revenue -->
       <div class="qstep on" id="s1">
-        <div class="qstep-q">What system te interesa?</div>
-        <div class="qstep-hint">Selecciona para continuar.</div>
+        <div class="qstep-num">01 / 04</div>
+        <div class="qstep-q">¿Cuántos deals solares cierras al mes?</div>
+        <div class="qstep-hint">Esto nos ayuda a entender el tamaño de tu operación.</div>
         <div class="qopts">
-          <div class="qopt" onclick="pick(this,'inbound')">
-            <div class="qopt-icon">📲</div>
-            <div>
-              <div class="qopt-title">Solo Inbound</div>
-              <div class="qopt-desc">responde la IA to leads who message me on WhatsApp</div>
-            </div>
+          <div class="qopt" onclick="qPick(this,'rev','0-2')">
+            <div class="qopt-icon">🌱</div>
+            <div><div class="qopt-title">0 – 2 deals</div><div class="qopt-desc">Estoy comenzando o tengo meses irregulares</div></div>
           </div>
-          <div class="qopt" onclick="pick(this,'reactivation')">
-            <div class="qopt-icon">🔄</div>
-            <div>
-              <div class="qopt-title">Reactivación Only</div>
-              <div class="qopt-desc">La IA trabaja mi base de leads dormidos</div>
-            </div>
+          <div class="qopt" onclick="qPick(this,'rev','3-7')">
+            <div class="qopt-icon">📈</div>
+            <div><div class="qopt-title">3 – 7 deals</div><div class="qopt-desc">Operación activa, quiero escalar</div></div>
           </div>
-          <div class="qopt" onclick="pick(this,'both')">
+          <div class="qopt" onclick="qPick(this,'rev','8-15')">
             <div class="qopt-icon">🚀</div>
-            <div>
-              <div class="qopt-title">Ambos Sistemas</div>
-              <div class="qopt-desc">Cobertura total — ningún lead se escapa</div>
-            </div>
+            <div><div class="qopt-title">8 – 15 deals</div><div class="qopt-desc">Equipo establecido, buscando optimizar</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'rev','15+')">
+            <div class="qopt-icon">🏆</div>
+            <div><div class="qopt-title">Más de 15 deals</div><div class="qopt-desc">Operación grande, múltiples equipos</div></div>
           </div>
         </div>
       </div>
 
-      <div class="qstep" id="s2a">
-        <div class="qstep-q">Tu Información</div>
-        <div class="qstep-hint">Para preparar la llamada correctamente.</div>
-        <div class="qfields">
-          <div><div class="qlabel">Nombre *</div><input class="qinput" id="na-name" type="text" placeholder="Ej: Carlos Rodríguez"/></div>
-          <div><div class="qlabel">Empresa solar</div><input class="qinput" id="na-company" type="text" placeholder="Ej: SunPro Energy"/></div>
-          <div><div class="qlabel">WhatsApp *</div><input class="qinput" id="na-phone" type="tel" placeholder="+1 (787) 000-0000"/></div>
+      <!-- Step 2: Urgency -->
+      <div class="qstep" id="s2">
+        <div class="qstep-num">02 / 04</div>
+        <div class="qstep-q">¿Qué tan urgente es esto para ti?</div>
+        <div class="qstep-hint">Sé honesto — eso nos ayuda a preparar la conversación correcta.</div>
+        <div class="qopts">
+          <div class="qopt" onclick="qPick(this,'urgency','now')">
+            <div class="qopt-icon">⚡</div>
+            <div><div class="qopt-title">Lo necesito ya</div><div class="qopt-desc">Cada semana sin sistema es dinero que no estoy recogiendo</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'urgency','month')">
+            <div class="qopt-icon">📅</div>
+            <div><div class="qopt-title">Este mes</div><div class="qopt-desc">Estoy listo para moverme pronto</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'urgency','later')">
+            <div class="qopt-icon">🤔</div>
+            <div><div class="qopt-title">Lo estoy evaluando</div><div class="qopt-desc">Todavía no tengo prisa</div></div>
+          </div>
         </div>
-        <button class="qbtn" id="btn-2a" onclick="submit('a',event)">Continuar →</button>
-        <button class="qback" onclick="back(1)">← Atrás</button>
+        <button class="qback" onclick="goStep('s1',1)">← Atrás</button>
       </div>
 
-      <div class="qstep" id="s2b">
-        <div class="qstep-q">Tu Información y base de leads</div>
-        <div class="qstep-hint">Para darte un precio exacto de tasa de reactivación.</div>
-        <div class="qfields">
-          <div><div class="qlabel">Leads en tu CRM *</div>
-            <select class="qinput" id="nb-count">
-              <option value="">Selecciona un rango</option>
-              <option value="1,000–5,000">1,000 – 5,000</option>
-              <option value="5,000–20,000">5,000 – 20,000</option>
-              <option value="20,000–50,000">20,000 – 50,000</option>
-              <option value="50,000–100,000">50,000 – 100,000</option>
-              <option value="100,000+">Más de 100,000</option>
-            </select>
-          </div>
-          <div><div class="qlabel">Origen de leads *</div>
-            <select class="qinput" id="nb-source">
-              <option value="">Selecciona</option>
-              <option value="Facebook Ads">Facebook Ads</option>
-              <option value="Door Knocking (D2D)">Door Knocking (D2D)</option>
-              <option value="Referidos">Referidos</option>
-              <option value="Varios">Combinación de varios</option>
-            </select>
-          </div>
-          <div><div class="qlabel">Nombre *</div><input class="qinput" id="nb-name" type="text" placeholder="Ej: Carlos Rodríguez"/></div>
-          <div><div class="qlabel">Empresa solar</div><input class="qinput" id="nb-company" type="text" placeholder="Ej: SunPro Energy"/></div>
-          <div><div class="qlabel">WhatsApp *</div><input class="qinput" id="nb-phone" type="tel" placeholder="+1 (787) 000-0000"/></div>
-        </div>
-        <button class="qbtn" id="btn-2b" onclick="submit('b',event)">Continuar →</button>
-        <button class="qback" onclick="back(1)">← Atrás</button>
-      </div>
-
+      <!-- Step 3: Budget -->
       <div class="qstep" id="s3">
-        <div id="confirm-card" style="display:none" class="confirm-card">
+        <div class="qstep-num">03 / 04</div>
+        <div class="qstep-q">¿Cuentas con al menos $5,000 USD para invertir?</div>
+        <div class="qstep-hint">Esto cubre el setup completo del sistema — es una inversión única, no mensual.</div>
+        <div class="qopts">
+          <div class="qopt" onclick="qPick(this,'budget','yes')">
+            <div class="qopt-icon">✅</div>
+            <div><div class="qopt-title">Sí, tengo los $5,000 o más</div><div class="qopt-desc">Listo para invertir si es la solución correcta</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'budget','almost')">
+            <div class="qopt-icon">🔜</div>
+            <div><div class="qopt-title">Casi — puedo tenerlo pronto</div><div class="qopt-desc">En los próximos días puedo completarlo</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'budget','no')">
+            <div class="qopt-icon">❌</div>
+            <div><div class="qopt-title">Todavía no</div><div class="qopt-desc">No tengo ese presupuesto disponible ahora</div></div>
+          </div>
+        </div>
+        <button class="qback" onclick="goStep('s2',2)">← Atrás</button>
+      </div>
+
+      <!-- Step 4: Disqualified -->
+      <div class="qstep" id="s-disq">
+        <div style="text-align:center;padding:16px 0 8px;">
+          <div style="font-size:48px;margin-bottom:16px;">🤝</div>
+          <div class="qstep-q" style="margin-bottom:12px;" id="disq-title">Gracias por tu honestidad</div>
+          <div class="qstep-hint" style="margin-bottom:0;font-size:14px;line-height:1.7;color:var(--light);" id="disq-msg">Cuando estés listo para moverte, regresa. Solo abrimos espacios para empresas listas para actuar ahora.</div>
+        </div>
+      </div>
+
+
+      <!-- Step 4: System -->
+      <div class="qstep" id="s4">
+        <div class="qstep-num">04 / 04</div>
+        <div class="qstep-q">¿Qué sistema necesitas?</div>
+        <div class="qstep-hint">Así preparamos la llamada con los números correctos para ti.</div>
+        <div class="qopts">
+          <div class="qopt" onclick="qPick(this,'system','inbound')">
+            <div class="qopt-icon">📲</div>
+            <div><div class="qopt-title">Solo Inbound</div><div class="qopt-desc">La IA responde a los leads que me escriben por WhatsApp</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'system','reactivation')">
+            <div class="qopt-icon">🔄</div>
+            <div><div class="qopt-title">Solo Reactivación</div><div class="qopt-desc">La IA trabaja mi base de leads dormidos</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'system','both')">
+            <div class="qopt-icon">🚀</div>
+            <div><div class="qopt-title">Ambos sistemas</div><div class="qopt-desc">Cobertura total — ningún lead se escapa</div></div>
+          </div>
+        </div>
+        <button class="qback" onclick="goStep('s3',3)">← Atrás</button>
+      </div>
+
+      <!-- Step 5: Contact + Calendar -->
+      <div class="qstep" id="s5">
+        <div class="qstep-q">¡Calificaste! 🎉 Agenda tu llamada</div>
+        <div class="qstep-hint" style="margin-bottom:18px;">Llena tus datos y elige un horario — 30 min, sin compromiso.</div>
+        <div class="qfields" style="margin-bottom:16px;">
+          <div><div class="qlabel">Nombre *</div><input class="qinput" id="q-name" type="text" placeholder="Ej: Carlos Rodríguez"/></div>
+          <div><div class="qlabel">Empresa solar</div><input class="qinput" id="q-company" type="text" placeholder="Ej: SunPro Energy"/></div>
+          <div><div class="qlabel">WhatsApp *</div><input class="qinput" id="q-phone" type="tel" placeholder="+1 (787) 000-0000"/></div>
+        </div>
+        <button class="qbtn" id="btn-q" onclick="submitQualified(event)">Ver disponibilidad →</button>
+        <button class="qback" onclick="goStep('s4',4)">← Atrás</button>
+      </div>
+
+      <!-- Step 6: Calendar -->
+      <div class="qstep" id="s6">
+        <div id="q-confirm-card" style="display:none" class="confirm-card">
           <div class="confirm-head">
             <span style="font-size:18px;">✅</span>
-            <div>
-              <div class="confirm-head-title">Info guardada</div>
-              <div class="confirm-head-sub">Preparando tu llamada...</div>
-            </div>
+            <div><div class="confirm-head-title">Info guardada</div><div class="confirm-head-sub">Preparando tu llamada...</div></div>
           </div>
-          <div class="confirm-grid" id="confirm-grid"></div>
+          <div class="confirm-grid" id="q-confirm-grid"></div>
         </div>
         <div class="qstep-q">Elige tu horario</div>
         <div class="qstep-hint" style="margin-bottom:14px;">30 minutos · sin compromiso</div>
@@ -1371,8 +1417,9 @@ footer p{font-size:12px;color:var(--muted);}
             style="width:100%;border:none;overflow:hidden;min-height:600px;display:block;"
             scrolling="no" id="cal-iframe"></iframe>
         </div>
-        <button class="qback" style="margin-top:14px;" onclick="back(2)">← Atrás</button>
+        <button class="qback" style="margin-top:14px;" onclick="goStep('s5',5)">← Atrás</button>
       </div>
+
     </div>
   </div>
 </section>
@@ -1431,41 +1478,102 @@ function calcROI(el){
 calcROI(null);
 
 // ── QUIZ ──
-let sys='';
-function pick(el,val){
-  document.querySelectorAll('.qopt').forEach(o=>o.classList.remove('sel'));
-  el.classList.add('sel');sys=val;
-  setTimeout(()=>{go(val==='inbound'?'s2a':'s2b');dots(2);},260);
-}
-function go(id){
-  document.querySelectorAll('.qstep').forEach(s=>s.classList.remove('on'));
-  document.getElementById(id).classList.add('on');
-  setTimeout(()=>{document.querySelector('.quiz-box').scrollIntoView({behavior:'smooth',block:'start'});},50);
-}
-function back(to){
-  if(to===1){go('s1');dots(1);}
-  else{go(sys==='inbound'?'s2a':'s2b');dots(2);}
-}
-function dots(n){['p1','p2','p3'].forEach((id,i)=>{document.getElementById(id).classList.toggle('on',i<n);});}
-function err(id){const el=document.getElementById(id);el.classList.add('err');el.addEventListener('input',()=>el.classList.remove('err'),{once:true});}
+const qAnswers = {};
 
-async function submit(v,e){
-  const btn=e.target;
-  let name,company,phone,count='—',source='—';
-  if(v==='a'){name=document.getElementById('na-name').value.trim();company=document.getElementById('na-company').value.trim();phone=document.getElementById('na-phone').value.trim();}
-  else{count=document.getElementById('nb-count').value;source=document.getElementById('nb-source').value;name=document.getElementById('nb-name').value.trim();company=document.getElementById('nb-company').value.trim();phone=document.getElementById('nb-phone').value.trim();if(!count){err('nb-count');return;}if(!source){err('nb-source');return;}}
-  if(!name){err(v==='a'?'na-name':'nb-name');return;}
-  if(!phone){err(v==='a'?'na-phone':'nb-phone');return;}
-  btn.disabled=true;btn.innerHTML='<span class="spin"></span> Guardando...';
-  const labels={inbound:'Inbound',reactivation:'Reactivación',both:'Inbound + Reactivación'};
-  const sysLabel=labels[sys]||sys;
-  try{if(GHL_TOKEN&&!GHL_TOKEN.includes('PASTE')){await fetch('https://services.leadconnectorhq.com/contacts/',{method:'POST',headers:{'Authorization':'Bearer '+GHL_TOKEN,'Content-Type':'application/json','Version':'2021-07-28'},body:JSON.stringify({firstName:name.split(' ')[0],lastName:name.split(' ').slice(1).join(' ')||'',companyName:company,phone,locationId:GHL_LOCATION_ID,customFields:[{key:'system',field_value:sysLabel},{key:'lead_count',field_value:count},{key:'lead_origin',field_value:source}],tags:['landing-page',sys],source:'Uptimiza Landing Page PR'})});}}catch(e){console.warn('GHL:',e);}
-  const fields=[['Name',name],['Company',company||'—'],['WhatsApp',phone],['System',sysLabel]];
-  if(count!=='—')fields.push(['Leads',count]);if(source!=='—')fields.push(['Source',source]);
-  document.getElementById('confirm-grid').innerHTML=fields.map(([k,v])=>`<div class="cf"><div class="cf-lbl">${k}</div><div class="cf-val">${v}</div></div>`).join('');
-  document.getElementById('confirm-card').style.display='block';
-  btn.disabled=false;btn.innerHTML='Continuar →';
-  go('s3');dots(3);
+function qPick(el, key, val) {
+  // highlight selection
+  el.closest('.qopts').querySelectorAll('.qopt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  qAnswers[key] = val;
+  // auto-advance after short delay
+  setTimeout(() => {
+    if (key === 'rev') { goStep('s2', 2); return; }
+    if (key === 'urgency') {
+      if (val === 'later') { showDisq('urgency'); return; }
+      goStep('s3', 3); return;
+    }
+    if (key === 'budget') {
+      if (val === 'no') { showDisq('budget'); return; }
+      goStep('s4', 4); return;
+    }
+    if (key === 'system') { goStep('s5', 5); return; }
+  }, 300);
+}
+
+function showDisq(reason) {
+  const titles = {
+    urgency: 'Cuando estés listo, aquí estaremos.',
+    budget: 'Cuando tengas el presupuesto, aquí estaremos.'
+  };
+  const msgs = {
+    urgency: 'Solo abrimos espacios para empresas listas para moverse ahora. Cuando sea el momento, regresa y con gusto hablamos.',
+    budget: 'Esta inversión cubre el setup completo del sistema. Cuando tengas los $5,000 disponibles, contáctanos y abrimos un espacio para ti.'
+  };
+  document.getElementById('disq-title').textContent = titles[reason];
+  document.getElementById('disq-msg').textContent = msgs[reason];
+  goStep('s-disq', 5);
+}
+
+function goStep(id, n) {
+  document.querySelectorAll('.qstep').forEach(s => s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  dots(n);
+  setTimeout(() => { document.querySelector('.quiz-box').scrollIntoView({behavior:'smooth', block:'start'}); }, 50);
+}
+
+function dots(n) {
+  ['p1','p2','p3','p4','p5','p6'].forEach((id, i) => {
+    document.getElementById(id).classList.toggle('on', i < n);
+  });
+}
+
+function errQ(id) {
+  const el = document.getElementById(id);
+  el.classList.add('err');
+  el.addEventListener('input', () => el.classList.remove('err'), {once:true});
+}
+
+async function submitQualified(e) {
+  const btn = e.target;
+  const name = document.getElementById('q-name').value.trim();
+  const company = document.getElementById('q-company').value.trim();
+  const phone = document.getElementById('q-phone').value.trim();
+  if (!name) { errQ('q-name'); return; }
+  if (!phone) { errQ('q-phone'); return; }
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span> Guardando...';
+  try {
+    if (GHL_TOKEN) {
+      await fetch('https://services.leadconnectorhq.com/contacts/', {
+        method: 'POST',
+        headers: {'Authorization':'Bearer '+GHL_TOKEN,'Content-Type':'application/json','Version':'2021-07-28'},
+        body: JSON.stringify({
+          firstName: name.split(' ')[0],
+          lastName: name.split(' ').slice(1).join(' ') || '',
+          companyName: company,
+          phone,
+          locationId: GHL_LOCATION_ID,
+          customFields: [
+            {key:'deals_por_mes', field_value: qAnswers.rev || ''},
+            {key:'urgencia', field_value: qAnswers.urgency || ''},
+            {key:'presupuesto', field_value: qAnswers.budget || ''},
+            {key:'sistema_de_inters', field_value: qAnswers.system || ''},
+          ],
+          tags: ['landing-qualified'],
+          source: 'Uptimiza Landing Page PR'
+        })
+      });
+    }
+  } catch(e) { console.warn('GHL:', e); }
+  const sysLabels = {inbound:'Inbound',reactivation:'Reactivación',both:'Ambos'};
+  const fields = [['Nombre',name],['WhatsApp',phone],['Sistema',sysLabels[qAnswers.system]||'—'],['Deals/mes',qAnswers.rev||'—']];
+  document.getElementById('q-confirm-grid').innerHTML = fields.map(([k,v]) =>
+    `<div class="cf"><div class="cf-lbl">${k}</div><div class="cf-val">${v}</div></div>`
+  ).join('');
+  document.getElementById('q-confirm-card').style.display = 'block';
+  btn.disabled = false;
+  btn.innerHTML = 'Ver disponibilidad →';
+  goStep('s6', 6);
 }
 
 
@@ -1509,6 +1617,145 @@ const scenarios = {
       { type:'out', text:'¡Excelente! Tengo el domingo 11am o el lunes 10am — ¿cuál te viene mejor?\n\nTe llega un recordatorio antes de la llamada 📅', time:'Sáb 9:10 PM' },
       { type:'in', text:'¡El domingo a las 11 me viene bien!', time:'Sáb 9:11 PM' },
       { type:'out', text:'✅ ¡Listo! Domingo 11am — invite enviado.\n\n¡Con muchas ganas de mostrarte los ahorros, María! 🌞', time:'Sáb 9:11 PM', day:'Agendado a las 9:11pm Sábado 🎉' }
+    ]
+  }
+};
+
+let activeScenario = 'reactivation';
+let aiAnimating = false;
+let manualAnimating = false;
+
+function switchScenario(s, btn) {
+  if (s === activeScenario) return;
+  activeScenario = s;
+  document.querySelectorAll('.ptab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  // swap scenario bar
+  document.querySelectorAll('.scenario-bar').forEach(b => b.classList.add('hidden'));
+  document.getElementById('scenario-bar-' + s).classList.remove('hidden');
+  // swap side subs
+  document.querySelectorAll('.side-sub').forEach(el => el.classList.add('hidden'));
+  document.getElementById('manual-sub-' + s).classList.remove('hidden');
+  document.getElementById('ai-sub-' + s).classList.remove('hidden');
+  // swap results
+  document.querySelectorAll('.side-result').forEach(el => el.classList.add('hidden'));
+  document.getElementById('manual-result-' + s).classList.remove('hidden');
+  document.getElementById('ai-result-' + s).classList.remove('hidden');
+  // replay
+  document.getElementById('wa-manual').innerHTML = '';
+  document.getElementById('wa-ai').innerHTML = '';
+  runDualAnimation(s);
+}
+
+function addMsg(container, m, callback) {
+  if (m.day) {
+    const d = document.createElement('div');
+    d.className = 'wa-day-label'; d.textContent = m.day;
+    container.appendChild(d);
+    container.scrollTop = container.scrollHeight;
+  }
+  // show typing indicator briefly for outgoing
+  if (m.type === 'out') {
+    const typing = document.createElement('div');
+    typing.className = 'wa-typing';
+    typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+    container.appendChild(typing);
+    container.scrollTop = container.scrollHeight;
+    setTimeout(() => {
+      if (typing.parentNode) typing.parentNode.removeChild(typing);
+      insertMsg(container, m, callback);
+    }, 900);
+  } else {
+    insertMsg(container, m, callback);
+  }
+}
+
+function insertMsg(container, m, callback) {
+  const el = document.createElement('div');
+  el.className = 'wa-msg ' + m.type;
+  el.style.opacity = '0'; el.style.transform = 'translateY(6px)';
+  el.style.transition = 'all 0.25s ease';
+  const txt = (m.text || '').replace(/\n/g, '<br>');
+  el.innerHTML = txt + '<div class="wa-time">' + m.time + (m.type==='out' ? ' <span class="wa-tick">✓✓</span>' : '') + '</div>';
+  container.appendChild(el);
+  container.scrollTop = container.scrollHeight;
+  setTimeout(() => { el.style.opacity='1'; el.style.transform='none'; }, 30);
+  if (callback) callback();
+}
+
+function animateSequence(container, msgs, noReply, typing, onDone) {
+  if (noReply) {
+    // show the incoming message then a long pause (no reply)
+    if (msgs.length > 0) {
+      insertMsg(container, msgs[0], null);
+      const pause = document.createElement('div');
+      pause.className = 'wa-day-label';
+      pause.textContent = '— Sin respuesta hasta el lunes en la mañana —';
+      setTimeout(() => { container.appendChild(pause); container.scrollTop = container.scrollHeight; if(onDone) onDone(); }, 1200);
+    }
+    return;
+  }
+  let i = 0;
+  function next() {
+    if (i >= msgs.length) { if(onDone) onDone(); return; }
+    const m = msgs[i]; i++;
+    const delay = m.type === 'out' ? 1400 : 800;
+    addMsg(container, m, () => { setTimeout(next, delay); });
+  }
+  next();
+}
+
+function runDualAnimation(s) {
+  const sc = scenarios[s];
+  const manualContainer = document.getElementById('wa-manual');
+  const aiContainer = document.getElementById('wa-ai');
+  manualContainer.innerHTML = '';
+  aiContainer.innerHTML = '';
+
+  // manual side: short/broken flow
+  setTimeout(() => {
+    animateSequence(manualContainer, sc.manual, sc.manualNoReply || false, sc.manualTyping, null);
+    if (sc.manualTyping) {
+      setTimeout(() => {
+        const typing = document.createElement('div');
+        typing.className = 'wa-typing';
+        typing.innerHTML = '<div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div>';
+        const note = document.createElement('div');
+        note.className = 'wa-day-label';
+        note.textContent = '— Todavía escribiendo el mensaje 47 de 3,000 —';
+        manualContainer.appendChild(typing);
+        manualContainer.appendChild(note);
+        manualContainer.scrollTop = manualContainer.scrollHeight;
+      }, 2200);
+    }
+  }, 300);
+
+  // ai side: full flow
+  setTimeout(() => {
+    animateSequence(aiContainer, sc.ai, false, false, null);
+  }, 600);
+}
+
+// Trigger when section enters view
+let previewTriggered = false;
+const previewObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && !previewTriggered) {
+      previewTriggered = true;
+      runDualAnimation('reactivation');
+    }
+  });
+}, { threshold: 0.15 });
+const previewSection = document.getElementById('preview');
+if (previewSection) previewObs.observe(previewSection);
+
+
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('v');});},{threshold:0.07,rootMargin:'0px 0px -20px 0px'});
+document.querySelectorAll('.rev').forEach(el=>obs.observe(el));
+setTimeout(()=>document.querySelectorAll('#hero .rev').forEach(el=>el.classList.add('v')),60);
+</script>
+</body>
+</html>
     ]
   }
 };
