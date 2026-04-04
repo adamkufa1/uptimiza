@@ -454,6 +454,79 @@ input[type=range]::-webkit-slider-thumb:hover{box-shadow:0 0 18px rgba(0,201,255
 .cf-lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;}
 .cf-val{font-size:13px;font-weight:600;color:var(--white);}
 .cal-wrap{background:white;border-radius:10px;overflow:hidden;}
+/* ─── VOICE AI ─── */
+.voice-wave{display:flex;align-items:center;gap:3px;height:20px;margin-top:14px;}
+.wave-bar{width:3px;border-radius:2px;background:linear-gradient(180deg,#9747FF,#00C9FF);animation:wavebar 1.2s ease-in-out infinite;}
+.wave-bar:nth-child(1){height:6px;animation-delay:0s;}
+.wave-bar:nth-child(2){height:14px;animation-delay:.1s;}
+.wave-bar:nth-child(3){height:20px;animation-delay:.2s;}
+.wave-bar:nth-child(4){height:12px;animation-delay:.3s;}
+.wave-bar:nth-child(5){height:18px;animation-delay:.4s;}
+.wave-bar:nth-child(6){height:8px;animation-delay:.5s;}
+.wave-bar:nth-child(7){height:16px;animation-delay:.3s;}
+.wave-bar:nth-child(8){height:10px;animation-delay:.2s;}
+@keyframes wavebar{0%,100%{transform:scaleY(0.3);opacity:.4;}50%{transform:scaleY(1);opacity:1;}}
+
+#voice{padding:100px 48px;border-bottom:1px solid var(--line);background:var(--navy);position:relative;overflow:hidden;}
+#voice::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 60% 70% at 100% 50%,rgba(151,71,255,0.12) 0%,transparent 60%),
+             radial-gradient(ellipse 40% 50% at 0% 50%,rgba(0,201,255,0.07) 0%,transparent 60%);}
+
+.voice-grid{display:grid;grid-template-columns:1fr 1fr;gap:72px;margin-top:56px;align-items:start;}
+.voice-stat-row{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap;}
+.vs-card{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:18px 22px;flex:1;min-width:85px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;}
+.vs-card:hover{transform:translateY(-3px);border-color:rgba(151,71,255,0.3);}
+.vs-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,#9747FF,#00C9FF);}
+.vs-num{font-family:'Bebas Neue',sans-serif;font-size:44px;line-height:1;background:linear-gradient(135deg,#9747FF,#00C9FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.vs-lbl{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.45;}
+
+.voice-points{display:flex;flex-direction:column;gap:10px;margin-top:24px;}
+.vp{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;background:var(--card);border:1px solid var(--line2);border-radius:12px;transition:border-color .25s,transform .25s;}
+.vp:hover{border-color:rgba(151,71,255,0.35);transform:translateX(4px);}
+.vp-icon{width:36px;height:36px;border-radius:8px;flex-shrink:0;background:rgba(151,71,255,0.1);border:1px solid rgba(151,71,255,0.25);display:flex;align-items:center;justify-content:center;font-size:16px;}
+.vp-title{font-size:14px;font-weight:700;color:var(--white);margin-bottom:3px;}
+.vp-desc{font-size:12px;color:var(--muted);line-height:1.55;}
+
+.call-stack{display:flex;flex-direction:column;gap:10px;}
+.call-card{background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;display:flex;align-items:center;gap:12px;transition:all .3s;}
+.call-card.cc-active{
+  border:1px solid transparent;
+  background:linear-gradient(var(--card),var(--card)) padding-box,
+             linear-gradient(135deg,#9747FF,#00C9FF) border-box;
+  box-shadow:0 0 28px rgba(151,71,255,0.15);
+}
+.cc-avatar{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.cc-active .cc-avatar{background:linear-gradient(135deg,#9747FF,#00C9FF);}
+.call-card:not(.cc-active) .cc-avatar{background:#1A2640;}
+.cc-info{flex:1;min-width:0;}
+.cc-name{font-size:13px;font-weight:700;color:var(--white);}
+.cc-status{font-size:11px;margin-top:2px;}
+.cc-active .cc-status{color:#9747FF;}
+.call-card:not(.cc-active) .cc-status{color:var(--muted);}
+.cc-right{display:flex;align-items:center;gap:8px;flex-shrink:0;}
+.cc-dur{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;}
+.cc-active .cc-dur{background:linear-gradient(135deg,#9747FF,#00C9FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.call-card:not(.cc-active) .cc-dur{color:var(--muted);}
+.cc-wave{display:flex;align-items:center;gap:2px;height:16px;}
+.cc-wave .wave-bar{width:2px;}
+.cc-wave .wave-bar:nth-child(1){height:5px;}
+.cc-wave .wave-bar:nth-child(2){height:10px;}
+.cc-wave .wave-bar:nth-child(3){height:16px;}
+.cc-wave .wave-bar:nth-child(4){height:8px;}
+.cc-wave .wave-bar:nth-child(5){height:12px;}
+
+.call-ai-badge{display:flex;align-items:center;gap:10px;background:rgba(151,71,255,0.07);border:1px solid rgba(151,71,255,0.2);border-radius:10px;padding:12px 16px;margin-top:6px;}
+.call-ai-dot{width:8px;height:8px;border-radius:50%;background:#9747FF;animation:blink 1.4s infinite;flex-shrink:0;box-shadow:0 0 10px rgba(151,71,255,0.6);}
+.call-ai-badge span{font-size:13px;color:var(--light);line-height:1.4;}
+.call-ai-badge strong{color:var(--white);}
+.call-stack-foot{text-align:center;margin-top:10px;font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);}
+.call-stack-foot span{background:linear-gradient(135deg,#9747FF,#00C9FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+
+@media(max-width:900px){
+  #voice{padding:80px 20px;}
+  .voice-grid{grid-template-columns:1fr;gap:40px;}
+}
+
 .spin{
   width:15px;height:15px;border:2px solid rgba(255,255,255,0.3);
   border-top-color:white;border-radius:50%;
@@ -1067,10 +1140,19 @@ footer p{font-size:12px;color:var(--muted);}
       <div class="feat-tag">Hecho Para Ti</div>
     </div>
 
+    <div class="feat-card" style="border-color:rgba(151,71,255,0.2);position:relative;overflow:hidden;">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(135deg,#9747FF,#00C9FF);"></div>
+      <div class="feat-icon-wrap">📞</div>
+      <div class="feat-title" style="background:linear-gradient(135deg,#9747FF,#00C9FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Voz IA</div>
+      <div class="feat-body">La IA contesta en &lt;2 segundos, califica al lead y agenda — mientras tu equipo duerme o está en otra llamada.</div>
+      <div class="feat-tag" style="background:rgba(151,71,255,0.08);border-color:rgba(151,71,255,0.25);color:var(--purple);">5 llamadas simultáneas</div>
+      <div class="voice-wave" style="margin-top:16px;">
+        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      </div>
+    </div>
+
   </div>
 </section>
-
-<!-- ─── CONVERSATION PREVIEW ─── -->
 <section class="section alt" id="preview">
   <div class="rev"><div class="s-label">Míralo En Acción</div></div>
   <div class="s-title rev d1">Manual vs IA.<br><span class="g">Los mismos leads. Resultado diferente.</span></div>
@@ -1198,6 +1280,150 @@ footer p{font-size:12px;color:var(--muted);}
       </div>
     </div>
 
+  </div>
+</section>
+
+<!-- ─── VOICE AI ─── -->
+<section id="voice">
+  <div class="rev"><div class="s-label">Tercer Sistema</div></div>
+  <div class="s-title rev d1" style="margin-top:12px;">Tu teléfono nunca<br><span class="g">da ocupado.</span></div>
+  <p class="rev d2" style="font-size:17px;color:var(--light);margin-top:20px;max-width:560px;line-height:1.7;">
+    Un lead de Facebook llama un domingo a las 9pm — antes se iba al voicemail.<br>
+    Ahora <strong style="color:var(--white);">la IA contesta en menos de 2 segundos</strong>, califica, agenda en tu calendario y suena como una persona real. Y si llaman 5 a la vez, la IA atiende las 5.
+  </p>
+
+  <div class="voice-grid rev d3">
+
+    <!-- LEFT: stats + bullet points -->
+    <div>
+      <div class="voice-stat-row">
+        <div class="vs-card">
+          <div class="vs-num">&lt;2s</div>
+          <div class="vs-lbl">contesta al primer ring</div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-num">∞</div>
+          <div class="vs-lbl">llamadas simultáneas</div>
+        </div>
+        <div class="vs-card">
+          <div class="vs-num">24/7</div>
+          <div class="vs-lbl">fines de semana y festivos</div>
+        </div>
+      </div>
+
+      <div class="voice-points">
+        <div class="vp">
+          <div class="vp-icon">🎙️</div>
+          <div>
+            <div class="vp-title">Suena como una persona real</div>
+            <div class="vp-desc">Voz natural, pausas, confirmaciones — el lead no sabe que es IA hasta que quiera saberlo.</div>
+          </div>
+        </div>
+        <div class="vp">
+          <div class="vp-icon">📞</div>
+          <div>
+            <div class="vp-title">5 llamadas a la vez, todas atendidas</div>
+            <div class="vp-desc">Tu equipo no puede estar en 5 llamadas simultáneas. La IA sí. Cero hold, cero oportunidad perdida.</div>
+          </div>
+        </div>
+        <div class="vp">
+          <div class="vp-icon">📅</div>
+          <div>
+            <div class="vp-title">Agenda en Google Calendar en la misma llamada</div>
+            <div class="vp-desc">Pregunta disponibilidad, elige slot y confirma cita — todo antes de que cuelguen.</div>
+          </div>
+        </div>
+        <div class="vp">
+          <div class="vp-icon">🔍</div>
+          <div>
+            <div class="vp-title">Califica antes de pasar al rep</div>
+            <div class="vp-desc">Techo propio, factura de luz, zona — la IA filtra y califica. Tu rep entra a la cita, no a la llamada fría.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: animated call stack -->
+    <div>
+      <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;">Llamadas activas ahora mismo</div>
+
+      <div class="call-stack">
+        <div class="call-card cc-active">
+          <div class="cc-avatar">👤</div>
+          <div class="cc-info">
+            <div class="cc-name">Miguel Rodríguez</div>
+            <div class="cc-status">● Calificando — factura $280</div>
+          </div>
+          <div class="cc-right">
+            <div class="cc-dur">2:14</div>
+            <div class="cc-wave">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="call-card cc-active">
+          <div class="cc-avatar">👤</div>
+          <div class="cc-info">
+            <div class="cc-name">Ana Martínez</div>
+            <div class="cc-status">● Agendando cita — jue 10am</div>
+          </div>
+          <div class="cc-right">
+            <div class="cc-dur">1:47</div>
+            <div class="cc-wave">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="call-card cc-active">
+          <div class="cc-avatar">👤</div>
+          <div class="cc-info">
+            <div class="cc-name">Carlos Vélez</div>
+            <div class="cc-status">● Verificando techo propio</div>
+          </div>
+          <div class="cc-right">
+            <div class="cc-dur">0:53</div>
+            <div class="cc-wave">
+              <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="call-card" style="opacity:0.5;">
+          <div class="cc-avatar">👤</div>
+          <div class="cc-info">
+            <div class="cc-name">Luis Ortiz</div>
+            <div class="cc-status">Entrando...</div>
+          </div>
+          <div class="cc-right"><div class="cc-dur">0:08</div></div>
+        </div>
+
+        <div class="call-card" style="opacity:0.28;">
+          <div class="cc-avatar">👤</div>
+          <div class="cc-info">
+            <div class="cc-name">Sofía Reyes</div>
+            <div class="cc-status">Entrando...</div>
+          </div>
+          <div class="cc-right"><div class="cc-dur">0:02</div></div>
+        </div>
+
+        <div class="call-ai-badge">
+          <div class="call-ai-dot"></div>
+          <span><strong>La IA atiende todas.</strong> Tu equipo no toca el teléfono.</span>
+        </div>
+
+        <div class="call-stack-foot"><span>5 llamadas simultáneas · mismo momento · mismo número</span></div>
+      </div>
+
+      <!-- voice wave decoration -->
+      <div class="voice-wave" style="justify-content:center;margin-top:24px;">
+        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+        <div class="wave-bar"></div><div class="wave-bar"></div><div class="wave-bar"></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1374,15 +1600,27 @@ footer p{font-size:12px;color:var(--muted);}
         <div class="qopts">
           <div class="qopt" onclick="qPick(this,'system','inbound')">
             <div class="qopt-icon">📲</div>
-            <div><div class="qopt-title">Solo Inbound</div><div class="qopt-desc">La IA responde a los leads que me escriben por WhatsApp</div></div>
+            <div><div class="qopt-title">Inbound WhatsApp</div><div class="qopt-desc">La IA responde leads que me escriben por WhatsApp en 8 segundos</div></div>
           </div>
           <div class="qopt" onclick="qPick(this,'system','reactivation')">
             <div class="qopt-icon">🔄</div>
-            <div><div class="qopt-title">Solo Reactivación</div><div class="qopt-desc">La IA trabaja mi base de leads dormidos</div></div>
+            <div><div class="qopt-title">Reactivación</div><div class="qopt-desc">La IA contacta mi base de leads dormidos uno a uno</div></div>
           </div>
-          <div class="qopt" onclick="qPick(this,'system','both')">
+          <div class="qopt" onclick="qPick(this,'system','voice')">
+            <div class="qopt-icon">📞</div>
+            <div><div class="qopt-title">Voz IA (Inbound Calls)</div><div class="qopt-desc">La IA contesta en &lt;2s, califica y agenda en Google Calendar — o hace live transfer si el lead está listo</div></div>
+          </div>
+          <div class="qopt" onclick="qPick(this,'system','all')">
             <div class="qopt-icon">🚀</div>
-            <div><div class="qopt-title">Ambos sistemas</div><div class="qopt-desc">Cobertura total — ningún lead se escapa</div></div>
+            <div><div class="qopt-title">Los 3 sistemas juntos</div><div class="qopt-desc">WhatsApp + Reactivación + Voz IA — cobertura total, ninguna oportunidad se escapa</div></div>
+          </div>
+          <div class="qopt" onclick="toggleCustomSystem(this)">
+            <div class="qopt-icon">✏️</div>
+            <div style="flex:1;">
+              <div class="qopt-title">Otro / No estoy seguro</div>
+              <div class="qopt-desc">Cuéntanos qué necesitas y lo armamos en la llamada</div>
+              <input id="custom-system-input" class="qinput" type="text" placeholder="Escribe aquí..." style="display:none;margin-top:10px;font-size:13px;padding:9px 12px;" onclick="event.stopPropagation()" oninput="qAnswers.system=this.value"/>
+            </div>
           </div>
         </div>
         <button class="qback" onclick="goStep('s3',3)">← Atrás</button>
@@ -1480,10 +1718,21 @@ calcROI(null);
 // ── QUIZ ──
 const qAnswers = {};
 
-function qPick(el, key, val) {
-  // highlight selection
-  el.closest('.qopts').querySelectorAll('.qopt').forEach(o => o.classList.remove('sel'));
+function toggleCustomSystem(el) {
+  document.querySelectorAll('.qopt').forEach(o => o.classList.remove('sel'));
   el.classList.add('sel');
+  const inp = document.getElementById('custom-system-input');
+  inp.style.display = 'block';
+  inp.focus();
+  qAnswers.system = inp.value || 'custom';
+}
+
+function qPick(el, key, val) {
+  document.querySelectorAll('.qopt').forEach(o => o.classList.remove('sel'));
+  el.classList.add('sel');
+  // hide custom input if another option chosen
+  const customInp = document.getElementById('custom-system-input');
+  if (customInp) customInp.style.display = 'none';
   qAnswers[key] = val;
   // auto-advance after short delay
   setTimeout(() => {
@@ -1565,8 +1814,9 @@ async function submitQualified(e) {
       });
     }
   } catch(e) { console.warn('GHL:', e); }
-  const sysLabels = {inbound:'Inbound',reactivation:'Reactivación',both:'Ambos'};
-  const fields = [['Nombre',name],['WhatsApp',phone],['Sistema',sysLabels[qAnswers.system]||'—'],['Deals/mes',qAnswers.rev||'—']];
+  const sysLabels = {inbound:'Inbound WhatsApp',reactivation:'Reactivación',voice:'Voz IA',both:'Inbound + Reactivación',all:'Los 3 sistemas'};
+  const sysLabel = sysLabels[qAnswers.system] || qAnswers.system || '—';
+  const fields = [['Nombre',name],['WhatsApp',phone],['Sistema',sysLabel],['Deals/mes',qAnswers.rev||'—']];
   document.getElementById('q-confirm-grid').innerHTML = fields.map(([k,v]) =>
     `<div class="cf"><div class="cf-lbl">${k}</div><div class="cf-val">${v}</div></div>`
   ).join('');
